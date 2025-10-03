@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: socialmedia-app
+  labels:
+    app: socialmedia
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: socialmedia
+  template:
+    metadata:
+      labels:
+        app: socialmedia
+    spec:
+      containers:
+      - name: socialmedia-container
+        image: myregistry/socialmedia:latest
+        ports:
+        - containerPort: 80
+        env:
+        - name: ENVIRONMENT
+          value: "production"
+        - name: DATABASE_URL
+          value: "postgres://user:password@db:5432/socialmedia"
